@@ -5,3 +5,15 @@ button,input,textarea,select{font:inherit}button.button{background-color:transpa
 .drop-callout{padding:24px 18px;margin:16px 0;border:2px dashed #65bdff;border-radius:10px;background:#101f3b;text-align:center}.drop-callout strong{font-size:21px;color:var(--accent)}.drop-callout p{font-size:14px;color:var(--muted);margin:8px 0 0}.drag-active .drop-callout{border-color:var(--violet);background:#242047}.drop-root-option{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}.drop-root-option input{width:auto;margin:6px 0;flex-shrink:0}.import-panel>small+label{margin-top:18px}
 
 .add-entry-form{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:20px;margin-top:24px}.add-entry-form h3{margin-top:0}.add-entry-form p{font-size:14px;color:var(--muted)}.add-entry-form .item-timing{margin-bottom:12px}
+
+.store-status {
+  max-width: none;
+  margin: 0 0 28px;
+  padding-left: 18px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+.store-status strong { color: var(--fg); }
+.store-status a { color: var(--accent); display: inline-block; }
+#countries { scroll-margin-top: 24px; }
+#countries li { margin-block: 6px; }
