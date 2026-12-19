@@ -2,10 +2,11 @@
 <component name="PlayerScene" extends="Scene">
     <interface>
         <field id="exitRequested" type="boolean" value="false" />
+        <field id="openPlaylist" type="boolean" alwaysNotify="true" onChange="onOpenPlaylist" />
     </interface>
     <script type="text/brightscript" uri="PlayerScene.brs" />
     <children>
-        <Video id="video" width="1280" height="720" enableUI="false" disableScreenSaver="true" enableScreenSaverWhilePlaying="false" />
+        <Video id="video" width="1280" height="720" enableUI="false" />
         <Poster id="slide" width="1280" height="720" loadWidth="1280" loadHeight="720" loadDisplayMode="scaleToFit" visible="false" />
         <Timer id="slideTimer" repeat="false" />
         <Poster id="endFrame" width="1280" height="720" loadWidth="1280" loadHeight="720" loadDisplayMode="scaleToFit" opacity="0" />
@@ -16,5 +17,9 @@
         </Animation>
         <PlaylistTask id="loader" />
         <Timer id="retry" duration="5" repeat="false" />
+        <Group id="statusScreen">
+            <Rectangle width="1280" height="720" color="0x000000FF" />
+            <Label id="statusText" translation="[140,270]" width="1000" height="180" horizAlign="center" vertAlign="center" wrap="true" />
+        </Group>
     </children>
 </component>

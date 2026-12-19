@@ -1,6 +1,6 @@
 # Store listing / Storetexte
 
-Ready-to-copy drafts; not submitted. The app still needs certification checks before public Store publication.
+German and English descriptions entered in the Roku Store draft on 2026-12-19. See [publishing status](publishing.md) for the release checks.
 
 **App name / Name:** Free Videowall
 

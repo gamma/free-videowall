@@ -48,7 +48,7 @@ Before wiring this up, we need the beta Channel ID, access to API key creation a
 
 A Store package normally needs to be generated on a linked, online Roku development device, using a persistent signing key. A GitHub-hosted runner cannot directly reach a TV on a private home LAN. Device packaging needs a local step or a configured local runner; no local runner or Roku Beta upload is configured yet.
 
-Public Store release still needs the Developer Dashboard, applicable tests and Roku review. The screensaver/autoplay policy questions in [publishing](publishing.md) remain open.
+Public Store submissions go through the Developer Dashboard and Roku review. See the [current submission status](publishing.md).
 
 Sources: [Roku packaging](https://developer.roku.com/dev/docs/packaging-channels), [app publishing](https://developer.roku.com/dev/docs/channel-publishing-guide), [early-adopter App Manager API](https://roku-sdk-docs.s3.amazonaws.com/early-adopter-docs/App%20Manager%20API/App%20Manager%20API.pdf).
 
@@ -93,4 +93,4 @@ Rokus App Manager API beschreibt automatisierte Beta-Uploads und Beta-Veröffent
 
 Die Paketsignierung erfolgt auf einem verknüpften, online erreichbaren Roku mit dauerhaftem Signaturschlüssel. Dafür benötigen wir einen lokalen Schritt oder einen lokalen Runner; ein GitHub-Cloud-Runner erreicht den TV im Heimnetz nicht direkt. Lokaler Runner und Roku-Beta-Upload sind noch nicht eingerichtet.
 
-Für den öffentlichen Store bleiben Dashboard-Einreichung, erforderliche Prüfungen und Rokus Freigabe nötig. Eine Store-Publish-API ist durch die verlinkte Beta-Dokumentation nicht belegt. Die offenen Autoplay-/Bildschirmschonerpunkte gelten weiterhin.
+Für den öffentlichen Store bleiben Dashboard-Einreichung, erforderliche Prüfungen und Rokus Freigabe nötig. Eine Store-Publish-API ist durch die verlinkte Beta-Dokumentation nicht belegt. Siehe [aktueller Einreichungsstand](publishing.md#deutsch).

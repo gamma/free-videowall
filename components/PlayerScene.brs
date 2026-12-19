@@ -22,6 +22,13 @@ sub init()
     m.outgoingFade = 1.5
     m.loader = m.top.findNode("loader")
     m.retry = m.top.findNode("retry")
+    m.statusScreen = m.top.findNode("statusScreen")
+    m.statusText = m.top.findNode("statusText")
+    deviceInfo = CreateObject("roDeviceInfo")
+    m.german = Left(deviceInfo.GetCurrentLocale(), 2) = "de"
+    m.hasUsb = deviceInfo.HasFeature("usb_hardware")
+    m.statusText.text = "Checking for a USB playlist…"
+    if m.german then m.statusText.text = "USB-Playlist wird gesucht …"
     m.video.observeField("state", "onState")
     m.loader.observeField("items", "onItems")
     m.retry.observeField("fire", "loadPlaylist")
@@ -33,7 +40,17 @@ sub init()
 end sub
 
 sub loadPlaylist()
+    m.retry.control = "stop"
     m.loader.control = "RUN"
+end sub
+
+sub onOpenPlaylist()
+    ' A cold launch already starts the loader. Do not interrupt an active loop.
+    if m.retry.control = "start"
+        loadPlaylist()
+    else if m.video.state = "paused"
+        m.video.control = "resume"
+    end if
 end sub
 
 sub onItems()
@@ -42,10 +59,22 @@ sub onItems()
     m.failures = 0
     if m.items.count() = 0
         print "Free Videowall: no playable USB playlist; retrying in 5s"
+        showUsbStatus()
         m.retry.control = "start"
     else
         playCurrent()
     end if
+end sub
+
+sub showUsbStatus()
+    if m.hasUsb
+        m.statusText.text = "Connect a USB drive with a playable playlist.m3u in its root folder."
+        if m.german then m.statusText.text = "USB-Stick mit einer abspielbaren playlist.m3u im Hauptverzeichnis anschließen."
+    else
+        m.statusText.text = "Free Videowall requires a Roku device that supports USB drives."
+        if m.german then m.statusText.text = "Free Videowall benötigt ein Roku-Gerät mit Unterstützung für USB-Sticks."
+    end if
+    m.statusScreen.visible = true
 end sub
 
 sub playCurrent()
@@ -89,6 +118,7 @@ sub onState()
     if state = "playing"
         m.failures = 0
         m.started = true
+        m.statusScreen.visible = false
     end if
     if state = "finished" or state = "error"
         holdEndFrame()
@@ -103,8 +133,9 @@ end sub
 sub advanceItem()
         m.index = (m.index + 1) mod m.items.count()
         if m.index = 0 or m.failures >= m.items.count()
-            ' Reload at every loop; an absent stick or broken playlist retries quietly.
+            ' Reload at every loop; wait before retrying when every item failed.
             if m.failures >= m.items.count()
+                showUsbStatus()
                 m.retry.control = "start"
             else
                 loadPlaylist()
@@ -224,6 +255,7 @@ sub onSlideLoaded()
         advanceItem()
     else if m.slide.loadStatus = "ready"
         m.failures = 0
+        m.statusScreen.visible = false
         m.revealReady = true
         if m.holding then tryReveal()
         m.slideTimer.duration = m.items[m.index].duration

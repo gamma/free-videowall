@@ -15,7 +15,7 @@ background = image.getpixel((0, 0))
 for suffix, size in {'fhd': (1920, 1080), 'hd': (1280, 720), 'sd': (720, 480)}.items():
     splash = ImageOps.pad(image, size, method=Image.Resampling.LANCZOS, color=background)
     splash.save(out / f'splash-{suffix}.jpg', quality=93, optimize=True)
-for suffix, size in {'fhd': (540, 405), 'hd': (290, 218), 'sd': (214, 144)}.items():
+for suffix, size in {'fhd': (540, 405), 'hd': (290, 218), 'sd': (246, 140)}.items():
     icon = ImageOps.pad(image, size, method=Image.Resampling.LANCZOS, color=background)
     icon.save(out / f'icon-{suffix}.png', optimize=True)
 print(out)
