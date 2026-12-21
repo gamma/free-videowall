@@ -34,3 +34,32 @@ jobs:
           name: free-videowall-lg-homebrew
           path: dist/*.ipk
           if-no-files-found: error
+
+  android:
+    name: Android TV / APK
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check Android SDK
+        run: |
+          if [[ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" || ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]]; then
+            sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Test playlists and dissolves, build and verify preview APK
+        run: |
+          bash platforms/android/build.sh --ci
+          cd dist
+          sha256sum free-videowall-android-ci.apk > free-videowall-android-ci.apk.sha256
+      - uses: actions/upload-artifact@v7
+        with:
+          name: free-videowall-android-ci
+          if-no-files-found: error
+          path: |
+            dist/free-videowall-android-ci.apk
+            dist/free-videowall-android-ci.apk.sha256

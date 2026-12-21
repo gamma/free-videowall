@@ -8,7 +8,9 @@ Ein kostenloser, quelloffener USB-Player für Videos und Bilder auf Roku-Geräte
 
 **Roku Store** – Roku prüft Version 1.0.18 für 22 Länder. Die Vorschau auf GitHub benötigt den Roku-Entwicklermodus. [Vorschau herunterladen](https://github.com/gamma/free-videowall/releases) · [English](README.md)
 
-**Plattformen:** Roku ist die derzeit nutzbare Entwicklungsversion. Eine Samsung-Tizen-Version wird separat entwickelt und ist noch nicht Teil der regulären Veröffentlichung. Der Projektname Free Videowall gilt für beide Plattformen.
+**Android TV und Beamer** · [Android 0.1.1](platforms/android/README.md) spielt USB-Playlists mit Überblendungen zwischen Videos und Bildern. Wiedergabe und Übergänge wurden auf dem Magcubic HY450 MAX bestätigt. Für eine separate Testinstallation gibt es das Artefakt `free-videowall-android-ci` aus einem erfolgreichen [GitHub-Actions-Lauf](https://github.com/gamma/free-videowall/actions/workflows/check.yml).
+
+Die folgende Anleitung gilt für Roku. Für [Samsung Tizen](docs/tizen.md) und [LG webOS Homebrew](docs/webos.md) gibt es eigene Anleitungen.
 
 ## Loslegen
 

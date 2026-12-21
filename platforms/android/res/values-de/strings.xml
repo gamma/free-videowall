@@ -1,0 +1,5 @@
+<resources>
+    <string name="waiting">USB-Stick mit playlist.m3u und abspielbaren Medien einstecken.\n\nOK  ·  Ordner wählen     /     Zurück  ·  Beenden</string>
+    <string name="no_picker">Kein Ordnerdialog verfügbar. Bitte den USB-Zugriff in den App-Berechtigungen prüfen.</string>
+    <string name="paused">Pause   ·   Weiter mit OK</string>
+</resources>

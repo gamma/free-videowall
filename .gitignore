@@ -11,3 +11,8 @@ out/
 images/endframes/*
 !images/endframes/.gitkeep
 tmp/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.idsig

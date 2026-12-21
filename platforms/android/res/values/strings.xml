@@ -1,0 +1,5 @@
+<resources>
+    <string name="waiting">Insert a USB drive with playlist.m3u and playable media.\n\nOK  ·  Choose folder     /     Back  ·  Exit</string>
+    <string name="no_picker">No folder picker available. Check USB access in app permissions.</string>
+    <string name="paused">Paused   ·   OK to resume</string>
+</resources>

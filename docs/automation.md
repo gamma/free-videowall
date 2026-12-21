@@ -2,6 +2,15 @@
 
 ## English
 
+### Android preview
+
+On pushes and pull requests the **Android TV / APK** job in **Check and build**
+runs the playlist and dissolve tests, builds the APK and checks its signature,
+alignment, application ID, launcher entries and lack of Internet permission.
+The `free-videowall-android-ci` artifact contains the APK and its SHA-256 checksum.
+Each runner signs with a temporary test key. See the [installation notes](../platforms/android/README.md)
+before replacing a CI build. The release workflow and store submissions are independent.
+
 ### LG Homebrew tag build
 
 Tags containing the webOS player now also run its tests and build an LG IPK
@@ -53,6 +62,15 @@ Public Store submissions go through the Developer Dashboard and Roku review. See
 Sources: [Roku packaging](https://developer.roku.com/dev/docs/packaging-channels), [app publishing](https://developer.roku.com/dev/docs/channel-publishing-guide), [early-adopter App Manager API](https://roku-sdk-docs.s3.amazonaws.com/early-adopter-docs/App%20Manager%20API/App%20Manager%20API.pdf).
 
 ## Deutsch
+
+### Android-Vorschau
+
+Bei Pushes und Pull Requests testet **Android TV / APK** im Workflow **Check and build**
+die Playlist und die Übergänge. Der Job prüft Signatur, Ausrichtung der APK-Dateien,
+App-ID, Startmöglichkeiten und den Verzicht auf die Internetberechtigung. Das
+Artefakt `free-videowall-android-ci` enthält die APK und ihre SHA-256-Prüfsumme.
+Jeder Lauf nutzt einen eigenen Testschlüssel. Die [Installationshinweise](../platforms/android/README.md)
+erklären den Wechsel zwischen Builds. Der Job veröffentlicht keine Store-Version.
 
 ### LG-Homebrew-Build bei Tags
 
